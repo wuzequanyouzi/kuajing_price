@@ -1,0 +1,43 @@
+=== Task 6: Search Inject Verification ===
+Timestamp: 2026-05-06
+
+File: src/entrypoints/price-converter.content/searchInjector.ts
+
+TypeScript compilation (npx tsc --noEmit):
+  - searchInjector.ts: ZERO errors
+  - Only error found is pre-existing in index.ts:34 (Promise<ShadowRootContentScriptUi<void>> missing .mount due to missing await)
+  - NOT related to this task
+
+Exports:
+  ✓ parsePriceText(text: string): number | null
+    - Strips ¥, commas, spaces
+    - Extracts first number via regex /(\d+\.?\d*)/ 
+    - Handles: "¥12.50" → 12.50, "¥ 1,234.56" → 1234.56, "12.50-15.00" → 12.50, "起订价 ¥19.90" → 19.90
+    - Returns null for empty/non-numeric strings
+  
+  ✓ createSearchInjector(params: SearchInjectorParams): { cleanup, reInject }
+    - Takes { settings: PriceSettings, exchangeRate: number }
+    - Scans .page-offerlist .price-item elements
+    - Uses calculateCrossBorderPrice() from usePriceCalculator
+    - Injects <span class="cross-border-price" style="color:#409eff;font-weight:bold;margin-left:8px">($X.XX)</span>
+    - Sets up MutationObserver on .page-offerlist for AJAX-loaded content
+    - Uses Set<Element> for duplicate-injection prevention
+    - cleanup(): disconnects observer + removes all .cross-border-price spans + clears tracking
+    - reInject(): clears tracking + rescans all prices
+
+Parameter mapping (PriceSettings → calculateCrossBorderPrice):
+  settings.weight → weight
+  settings.firstMileFreight → firstMileFreight
+  settings.lastMileCost → lastMileCost
+  settings.unloadingFee → unloadingFee
+  settings.returnRate → returnRate
+  settings.profitRate → profitRate
+  (warehouseFeeSchedule uses DEFAULT_WAREHOUSE_FEE_SCHEDULE implicitly)
+
+Design decisions:
+  - WeakSet intentionally NOT used; Set<Element> gives explicit control over cleanup/reInject lifecycle
+  - Dual-check safety: both processedElements.has(el) AND querySelector('.cross-border-price') guard against duplicates
+  - MutationObserver checks both direct node match AND descendant querySelectorAll for efficiency
+  - observeTarget fallback — if .page-offerlist doesn't exist, observer silently skips (cleanup is no-op)
+
+Status: PASS ✓

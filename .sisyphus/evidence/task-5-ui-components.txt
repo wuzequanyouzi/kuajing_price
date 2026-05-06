@@ -1,0 +1,43 @@
+# Task 5: UI Components — Verification Evidence
+
+## Files Created
+
+### 1. `src/entrypoints/price-converter.content/App.vue`
+- Root component with floating ¥ button (el-button, circle, primary)
+- el-drawer with `:append-to-body="false"` + `:append-to="containerRef"` for Shadow DOM
+- Loads settings from storage on mount via `priceSettings.getValue()`
+- Pre-fetches exchange rate in background on mount
+- Persists settings to storage on drawer close via `priceSettings.setValue()`
+- No scoped CSS
+
+### 2. `src/entrypoints/price-converter.content/SettingsPanel.vue`
+- 7 el-input-number fields: weight, firstMileFreight, lastMileCost, unloadingFee, returnRate(%), profitRate(%), backupExchangeRate
+- returnRate/profitRate converted between ratio storage (0.1) ↔ percentage UI (10) via computed getters/setters
+- All fields have appropriate min, step, precision values
+- "重置默认" button restores DEFAULT_PRICE_SETTINGS
+- "关闭" button calls onClose prop
+- v-model pattern with PriceSettings via computed
+- No el-select, el-dropdown, el-popover
+- No scoped CSS
+
+### 3. `src/entrypoints/price-converter.content/style.css`
+- Imports element-plus/dist/index.css and dark css-vars for Shadow Root
+- :host reset with Chinese-friendly font stack
+- .kp-floating-btn: fixed position, z-index 2147483647, hover scale effect
+- .el-overlay z-index override for Shadow DOM
+- .kp-extension-root: zero-dimension container for mounting
+- .kp-settings-panel styling for form layout and footer
+
+## Type Check Results
+- `vue-tsc --noEmit`: No errors in App.vue or SettingsPanel.vue
+- Pre-existing error in index.ts (await needed for createShadowRootUi) — Task 8's responsibility
+- LSP diagnostics: No errors in either .vue file
+
+## Checklist
+- [x] App.vue: floating button + triggers drawer open/close
+- [x] SettingsPanel.vue: drawer with 7 input-number fields + reset/close
+- [x] style.css: floating button styling
+- [x] el-drawer uses append-to-body="false" + :append-to="containerRef"
+- [x] All params are reactive and bound to storage via onMounted read
+- [x] NO scoped CSS
+- [x] NO el-select, el-dropdown, el-popover

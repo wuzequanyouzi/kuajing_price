@@ -1,0 +1,49 @@
+WXT Build Success - Task 1
+==========================
+Date: 2026-05-06
+
+Build Command: npx wxt build
+WXT Version: 0.20.25
+
+Build Output:
+  WXT 0.20.25
+  Building chrome-mv3 for production with Vite 8.0.10
+  √ Built extension in 499 ms
+  ├─ .output\chrome-mv3\manifest.json                       396 B   
+  └─ .output\chrome-mv3\content-scripts\price-converter.js  12.84 kB
+  Total size: 13.23 kB
+  √ Finished in 696 ms
+Exit Code: 0
+
+Manifest.json Contents:
+{
+  "manifest_version": 3,
+  "name": "1688-price-converter",
+  "description": "manifest.json description",
+  "version": "0.0.0",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api.frankfurter.dev/*",
+    "https://open.er-api.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://detail.1688.com/*",
+        "https://m.1688.com/*",
+        "https://s.1688.com/*",
+        "https://www.1688.com/*"
+      ],
+      "js": ["content-scripts/price-converter.js"]
+    }
+  ]
+}
+
+Verification:
+- ✅ Build exit code: 0
+- ✅ .output/chrome-mv3/manifest.json exists
+- ✅ .output/chrome-mv3/content-scripts/price-converter.js exists
+- ✅ manifest.json has "content_scripts" array
+- ✅ manifest.json has "permissions" including "storage"
+- ✅ manifest.json has "host_permissions" for Frankfurter and ExchangeRate APIs
+- ✅ manifest.json content_scripts matches include all 4 1688 subdomains

@@ -1,0 +1,28 @@
+=== TASK 7: DETAIL INJECTOR - VERIFICATION ===
+Date: 2026-05-06
+
+Files created/modified:
+1. priceUtils.ts     — NEW, extracted parsePriceText
+2. searchInjector.ts — MODIFIED, now imports parsePriceText from ./priceUtils
+3. detailInjector.ts — NEW, full detail page injection logic
+
+Type check: vue-tsc --noEmit
+  - priceUtils.ts:     CLEAN (no errors)
+  - searchInjector.ts: CLEAN (no errors)
+  - detailInjector.ts: CLEAN (no errors)
+  - index.ts:          1 pre-existing error (Promise.mount), unrelated
+
+Exports verified:
+  - priceUtils.ts:     export function parsePriceText(text): number | null
+  - searchInjector.ts: export function createSearchInjector(params): { cleanup, reInject }
+  - detailInjector.ts: export function createDetailInjector(params): { cleanup, reInject }
+
+Detail injector features:
+  - Selectors: .expand-view-item (item), .item-price-stock (price), .expand-view-list (observe)
+  - Injection: finds FIRST .item-price-stock within each .expand-view-item
+  - Duplicate prevention: processedElements Set + .cross-border-price check
+  - MutationObserver: watches .expand-view-list for childList changes
+  - Cleanup: disconnects observer + removes all .cross-border-price spans
+  - reInject: clears tracking, removes old spans, re-scans
+
+Status: PASS

@@ -1,0 +1,83 @@
+/* Element Plus CSS — must be imported into Shadow Root */
+@import 'element-plus/dist/index.css';
+@import 'element-plus/theme-chalk/dark/css-vars.css';
+
+/* ─── Shadow DOM host reset ─────────────────────────────────────────────── */
+:host {
+  all: initial;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', SimSun, sans-serif;
+}
+
+/* ─── Floating Action Button ────────────────────────────────────────────── */
+.kp-floating-btn {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  z-index: 2147483647 !important;
+  width: 56px !important;
+  height: 56px !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.kp-floating-btn:hover {
+  transform: scale(1.08) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ─── Drawer overlay z-index (Shadow DOM fix) ───────────────────────────── */
+.el-overlay {
+  z-index: 2147483646 !important;
+}
+
+/* ─── Root container ────────────────────────────────────────────────────── */
+.kp-extension-root {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+/* ─── Settings Panel ────────────────────────────────────────────────────── */
+.kp-settings-panel {
+  padding: 0 4px;
+}
+
+.kp-settings-panel .el-form-item {
+  margin-bottom: 18px;
+}
+
+.kp-settings-panel .el-form-item__label {
+  font-size: 14px;
+  color: #303133;
+}
+
+.kp-settings-panel .el-input-number {
+  width: 100%;
+}
+
+.kp-settings-panel__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #ebeef5;
+  margin-top: 8px;
+}
+
+.kp-settings-panel__footer .el-button {
+  min-width: 88px;
+}
+
+/* ─── Drawer overrides ──────────────────────────────────────────────────── */
+.kp-extension-root .el-drawer__header {
+  margin-bottom: 0;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.kp-extension-root .el-drawer__body {
+  padding: 20px;
+}

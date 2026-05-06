@@ -1,0 +1,13 @@
+﻿bun test v1.3.11 (af24e281)
+bun : 
+At line:1 char:30
++ mkdir -p .sisyphus\evidence; bun test 2>&1 | Out-String -Width 200 |  ...
++                              ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ 15 pass
+ 0 fail
+ 27 expect() calls
+Ran 15 tests across 2 files. [49.00ms]
+

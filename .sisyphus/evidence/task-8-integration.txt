@@ -1,0 +1,59 @@
+# Task 8: Integration — Verification Evidence
+
+## Build Results
+- WXT Build: **PASSED** (1.570s, chrome-mv3)
+  - `.output/chrome-mv3/manifest.json` — 613 B
+  - `.output/chrome-mv3/content-scripts/price-converter.js` — 982.01 kB
+  - `.output/chrome-mv3/content-scripts/price-converter.css` — 386.04 kB
+  - Total: 1.37 MB
+
+## Type Check Results
+- `vue-tsc --noEmit`: **PASSED** — zero errors
+- Pre-existing Promise.mount error in index.ts is now RESOLVED
+
+## Implementation Details
+
+### File Modified
+- `src/entrypoints/price-converter.content/index.ts` — complete rewrite (36 → 184 lines)
+
+### Architecture
+- **Module-level state**: currentSettings, currentRate, injector references, uiResult
+- **Each page type gets its own ShadowRootUI** — created fresh on navigation, old one cleaned up first
+- **SPA navigation**: `ctx.addEventListener(window, 'wxt:locationchange', ...)` with 500ms debounce via `ctx.setTimeout`
+
+### Key Functions
+- `handlePage()` — routes by URL pattern (detail /offer/N.html vs search /selloffer/)
+- `mountDetailPage()` — creates ShadowRootUI + Vue app + detailInjector (300ms delay)
+- `mountSearchPage()` — creates ShadowRootUI + Vue app + searchInjector (300ms delay)
+- `cleanupAll()` — tears down injectors and removes UI
+
+### Settings Flow
+1. Index.ts loads settings from storage on mount
+2. Passes nothing to App.vue (App.vue self-loads from storage in onMounted)
+3. `priceSettings.watch()` catches drawer saves → updates currentSettings → calls reInject()
+4. `ctx.onInvalidated(settingsUnwatch)` for cleanup
+
+### Exchange Rate
+- Fetched on mount via `getExchangeRate()`
+- Falls back to `currentSettings.backupExchangeRate` on API failure
+- Passed to injectors at creation time
+
+### TypeScript Compatibility
+- Used `InstanceType<typeof ContentScriptContext>` for function parameters (TS 5.9 requirement)
+- Used `number | null` for setTimeout debounce ID (avoids NodeJS.Timeout conflict)
+
+### Checklist
+- [x] matches: detail.1688.com, s.1688.com, m.1688.com, www.1688.com
+- [x] cssInjectionMode: 'ui'
+- [x] SPA navigation with 500ms debounce
+- [x] handlePage() routes detail vs search vs cleanup
+- [x] mountDetailPage() creates Vue + ShadowRootUI + detailInjector
+- [x] mountSearchPage() creates Vue + ShadowRootUI + searchInjector
+- [x] Settings change callback triggers reInject()
+- [x] Exchange rate fetched on mount
+- [x] teleportTarget provided via app.provide()
+- [x] Element Plus with zhCn locale
+- [x] No new files created
+- [x] No duplicate injector logic
+- [x] Build passes
+- [x] Type-check passes

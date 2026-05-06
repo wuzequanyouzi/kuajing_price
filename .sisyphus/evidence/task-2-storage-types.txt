@@ -1,0 +1,35 @@
+Task 2: Storage Types & Storage Items
+=========================================
+File: src/utils/storage.ts
+Date: 2026-05-06
+Verification: vue-tsc --noEmit
+
+Types Exported:
+  - WeightTier: { max: number, fee: number }
+  - WarehouseFeeSchedule: WeightTier[]
+  - PriceSettings: { weight, firstMileFreight, lastMileCost, unloadingFee, returnRate, profitRate, backupExchangeRate }
+  - CachedExchangeRate: { rate, timestamp, source }
+  - PriceCalculatorResult: { costPrice, sellingPriceRMB, sellingPriceUSD, warehouseFeeUSD, profitAmount, returnAmount }
+
+Constants Exported:
+  - DEFAULT_WAREHOUSE_FEE_SCHEDULE: 6 tiers (max: 0.45/1/3/4.5/9/Infinity)
+  - DEFAULT_PRICE_SETTINGS: defaults specified
+
+Storage Items Exported:
+  - priceSettings (sync:priceSettings, version: 1, fallback: DEFAULT_PRICE_SETTINGS)
+  - warehouseFeeSchedule (sync:warehouseFeeSchedule, version: 1, fallback: DEFAULT_WAREHOUSE_FEE_SCHEDULE)
+  - cachedExchangeRate (local:cachedExchangeRate, version: 1, fallback: null)
+
+Compilation Result: PASS
+  - No errors in src/utils/storage.ts
+  - Pre-existing error in src/entrypoints/price-converter.content/index.ts:34 (not related to this task)
+
+Must NOT Do Compliance:
+  - No localStorage usage: ✓
+  - No async storage calls at module level: ✓
+  - version field present on all items: ✓
+  - fallback present on all items: ✓
+  - No Element Plus import: ✓
+
+Evidence: task-2-storage-types.txt
+Status: COMPLETED

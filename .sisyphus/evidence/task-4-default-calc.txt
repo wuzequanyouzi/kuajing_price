@@ -1,0 +1,28 @@
+=== Verification: calculateCrossBorderPrice (costPrice=100, defaults) ===
+
+Inputs:
+  costPrice          = 100
+  exchangeRate       = 7.2
+  weight             = 1 (default)
+  firstMileFreight   = 9 (default)
+  lastMileCost       = 70 (default)
+  unloadingFee       = 0.58 (default)
+  returnRate         = 0.1 (default)
+  profitRate         = 0.3 (default)
+  warehouseFeeSchedule = DEFAULT_WAREHOUSE_FEE_SCHEDULE
+
+Computation:
+  weight 1 <= tier.max 1 → warehouseFeeUSD = 1.45
+  warehouseFeeRMB        = 1.45 * 7.2 = 10.44
+  numerator              = 100 + 9 + 70 + 0.58 + 10.44 = 190.02
+  denominator            = 1 - 0.1 - 0.3 = 0.6
+  sellingPriceRMB        = 190.02 / 0.6 = 316.70
+  sellingPriceUSD        = 316.70 / 7.2 = 43.986... → round2 = 43.99
+  returnAmount           = 316.70 * 0.1 = 31.67
+  profitAmount           = 316.70 * 0.3 = 95.01
+
+Expected Result:
+  { costPrice: 100, sellingPriceRMB: 316.70, sellingPriceUSD: 43.99,
+    warehouseFeeUSD: 1.45, returnAmount: 31.67, profitAmount: 95.01 }
+
+Type-check: PASS (vue-tsc --noEmit shows 0 errors on this file)
