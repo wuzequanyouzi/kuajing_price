@@ -66,7 +66,7 @@ export function createSearchInjector(params: SearchInjectorParams): {
     const span = document.createElement('span');
     span.className = INJECTED_CLASS;
     span.textContent = `($${result.sellingPriceUSD.toFixed(2)})`;
-    span.style.cssText = 'color:#409eff;font-weight:bold;margin-left:8px;';
+    span.style.cssText = 'color:#409eff;font-weight:bold;margin-left:8px;position:absolute;right:0;';
     priceRow.appendChild(span);
   }
 

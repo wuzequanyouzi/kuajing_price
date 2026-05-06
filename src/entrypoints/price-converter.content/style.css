@@ -36,8 +36,6 @@
 /* ─── Root container ────────────────────────────────────────────────────── */
 .kp-extension-root {
   position: relative;
-  width: 0;
-  height: 0;
 }
 
 /* ─── Settings Panel ────────────────────────────────────────────────────── */
@@ -80,4 +78,11 @@
 
 .kp-extension-root .el-drawer__body {
   padding: 20px;
+}
+
+/* ─── Cross-border price injection ──────────────────────────────────────── */
+.cross-border-price {
+  color: #409eff;
+  font-weight: bold;
+  margin-left: 8px;
 }

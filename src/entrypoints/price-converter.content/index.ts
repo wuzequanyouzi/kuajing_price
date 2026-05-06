@@ -39,8 +39,11 @@ export default defineContentScript({
 
     // ── Fetch exchange rate ────────────────────────────────────────────
     // Falls back to backupExchangeRate if all APIs fail.
+    // On success: update backup rate so settings always have the latest value.
     try {
       currentRate = await getExchangeRate();
+      currentSettings.backupExchangeRate = currentRate;
+      await priceSettings.setValue(currentSettings);
     } catch {
       currentRate = currentSettings.backupExchangeRate;
     }

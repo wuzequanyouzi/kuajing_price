@@ -7,7 +7,6 @@ import SettingsPanel from './SettingsPanel.vue';
 
 const drawerVisible = ref(false);
 const settings = ref<PriceSettings>({ ...DEFAULT_PRICE_SETTINGS });
-const containerRef = ref<HTMLElement | null>(null);
 
 onMounted(async () => {
   // Load saved settings from storage
@@ -27,7 +26,7 @@ async function handleDrawerClose() {
 </script>
 
 <template>
-  <div ref="containerRef" class="kp-extension-root">
+  <div class="kp-extension-root">
     <el-button
       v-if="!drawerVisible"
       class="kp-floating-btn"
@@ -42,7 +41,6 @@ async function handleDrawerClose() {
     <el-drawer
       v-model="drawerVisible"
       :append-to-body="false"
-      :append-to="containerRef"
       title="跨境价格设置"
       direction="rtl"
       size="400px"
